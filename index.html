@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en" data-page-kind="editorial">
 <head>
 <meta charset="utf-8"/>
@@ -8,374 +7,52 @@
 <meta content="#0c1b25" name="theme-color"/>
 <title>Yuki — Independent Research Archive</title>
 <style>
-    :root { --ink:#18303a; --muted:#5d7178; --cream:#f7f7f2; --paper:#fffefa; --line:#d9dfd9; --ocean:#0c2734; --mint:#bde9d6; --accent:#007c71; --coral:#d78c58; --shadow:0 16px 50px rgba(19,42,50,.07); }
-    * {box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6} a{color:inherit} button{font:inherit} .wrap{width:min(1150px,calc(100% - 52px));margin-inline:auto}
-    .top{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.mark{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:12px;letter-spacing:.17em;font-weight:800;text-transform:uppercase}.mark-circle{background:var(--ocean);color:#dcfff1;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;letter-spacing:0}.nav{display:flex;gap:32px;align-items:center}.nav a{font-size:13px;font-weight:650;text-decoration:none;color:#526972}.nav a:hover,.foot a:hover{color:var(--accent)}
-    .hero{background:var(--ocean);color:#fff;border-radius:18px;min-height:470px;overflow:hidden;position:relative;display:flex;align-items:center;padding:65px clamp(30px,7vw,95px)}.hero:before{content:"";position:absolute;right:-160px;top:-245px;border:1px solid rgba(180,237,214,.22);border-radius:50%;width:700px;height:700px;box-shadow:0 0 0 90px rgba(180,237,214,.035),0 0 0 180px rgba(180,237,214,.03),0 0 0 270px rgba(180,237,214,.025)} .hero:after{content:"✳";position:absolute;top:88px;right:18%;color:var(--mint);font-size:44px;font-weight:200;opacity:.85}.hero-inner{position:relative;z-index:1;max-width:730px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--accent)}.hero .eyebrow{color:#a7e8d5}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(50px,7.2vw,91px);line-height:1.03;letter-spacing:-.055em;font-weight:400;margin:23px 0 20px}.hero h1 em{color:var(--mint);font-style:italic}.hero p{color:#c5d9dc;max-width:560px;font-size:16px}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:8px;padding:12px 20px;font-size:13px;font-weight:750;text-decoration:none;transition:transform .15s,background .15s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:#bde9d6;color:#102b31}.btn-outline{border:1px solid #708990;color:#fff}.hero-side{position:absolute;right:40px;bottom:36px;color:#b4d6d2;letter-spacing:.18em;font-size:10px;z-index:1}
-    .intro{display:flex;justify-content:space-between;gap:50px;padding:68px 0 65px;border-bottom:1px solid var(--line)}.intro h2{font-family:Georgia,serif;font-size:clamp(30px,3vw,43px);font-weight:400;line-height:1.23;max-width:670px;margin:14px 0 0}.intro p{max-width:320px;color:var(--muted);margin-top:32px;font-size:14px}.section{padding:69px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-title h2{font-family:Georgia,serif;font-weight:400;font-size:40px;line-height:1.2;margin:8px 0 0}.section-caption{font-size:13px;color:var(--muted);max-width:290px;text-align:right}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:30px;padding:8px 15px;cursor:pointer;font-size:12px;font-weight:700}.filter[aria-pressed="true"]{border-color:var(--ocean);background:var(--ocean);color:white}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:31px;min-height:295px;display:flex;flex-direction:column;box-shadow:var(--shadow)}.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.number{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#839393}.pill{font-size:10px;text-transform:uppercase;letter-spacing:.13em;border-radius:100px;padding:6px 10px;font-weight:800;background:#e8f1ec;color:#366c56}.pill.archive{background:#f7eadc;color:#9a6941}.pill.planned{background:#e8edf1;color:#566b76}.card h3{font:400 27px/1.25 Georgia,serif;letter-spacing:-.018em;margin:27px 0 10px}.card p{font-size:14px;color:var(--muted);margin:0 0 24px}.card-bottom{border-top:1px solid var(--line);margin-top:auto;padding-top:17px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.tag{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#78908d}.details{font-size:12px;font-weight:750;color:var(--accent);cursor:pointer}.extra{margin-top:15px;font-size:13px;color:var(--muted);background:#f3f6f2;border-radius:8px;padding:15px}.extra strong{color:var(--ink)}.empty{display:none;color:var(--muted);padding:30px}.note{border:1px dashed #bacbc5;background:#eff5f0;border-radius:12px;padding:22px 26px;color:#42615b;font-size:13px;margin-top:19px}
-    .method{background:#eaf0ea;border-block:1px solid #dbe6dd}.method-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:75px;align-items:center}.method h2{font:400 42px/1.15 Georgia,serif;margin:15px 0}.method p{font-size:14px;color:var(--muted)}.values{display:grid;gap:21px}.value{display:flex;gap:18px;align-items:start;border-bottom:1px solid #d1dfd6;padding-bottom:19px}.value:last-child{border:none}.value-num{font:13px ui-monospace,monospace;color:var(--accent);padding-top:4px}.value strong{display:block;font-size:14px}.value p{margin:5px 0 0;font-size:13px}
-    .footer-main{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:65px 0}.footer-main h2{font:400 40px/1.1 Georgia,serif;margin:10px 0}.footer-main p{max-width:400px;color:var(--muted);font-size:14px}.footer-panel{border-left:1px solid var(--line);padding-left:60px}.footer-panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.17em}.footer-panel p{font-size:13px}.small-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:22px 0 34px;font-size:11px;color:#758888}.small-footer a{text-decoration:none}.nojs{padding:15px;background:#fff6e0}
-    :focus-visible{outline:3px solid #1db9a1;outline-offset:3px}
-    @media(max-width:800px){.nav{gap:18px}.hero{min-height:440px;padding:48px 32px}.intro,.method-grid,.footer-main{display:block}.intro p{margin-top:22px;max-width:100%}.cards{grid-template-columns:1fr}.method-grid .values{margin-top:35px}.footer-panel{border-left:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:28px}.section-caption{display:none}.hero-side{display:none}}
-    @media(max-width:480px){.wrap{width:min(100% - 30px,1150px)}.nav a:nth-child(3),.nav a:nth-child(4){display:none}.mark{font-size:10px;letter-spacing:.07em}.nav{gap:13px}.hero h1{font-size:51px}.hero{border-radius:12px}.hero-actions{flex-direction:column;align-items:start}.card{padding:25px}.section{padding:52px 0}.intro{padding:52px 0}.section-title h2{font-size:35px}}
-    .journey-feature{padding:0 0 60px}.journey-feature-inner{border-radius:16px;background:#e6f0e9;border:1px solid #cddfd6;padding:38px 45px;display:flex;align-items:center;justify-content:space-between;gap:35px}.journey-feature-inner h2{font:400 37px/1.13 Georgia,serif;margin:9px 0 13px}.journey-feature-inner p{font-size:14px;color:var(--muted);max-width:620px;margin:0}.journey-cta{display:inline-block;flex-shrink:0;background:var(--ocean);color:white;border-radius:9px;text-decoration:none;font-size:13px;font-weight:750;padding:14px 18px}.journey-cta:hover{background:#205061}@media(max-width:800px){.journey-feature-inner{display:block;padding:30px}.journey-cta{margin-top:22px}}@media(max-width:480px){.nav a:nth-child(3){display:none}}
-  
-    .study-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px} .study-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:800;border-radius:8px;padding:11px 14px;background:var(--ocean);color:white} .study-link:hover{background:#27505a}.study-link.data-link{background:#dff1e8;color:#175c52;border:1px solid #c0ded0}.study-link.data-link:hover{background:#cde7dc}.study-link.secondary{background:#e9f2ed;color:#286e61;border:1px solid #d0e2d7}.card-hint{font-size:12px;color:#78908d;margin:13px 0 0}.card [data-status]{color:inherit}.pill.in-review{background:#e8eef4;color:#4f6479}.mini-metrics{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.mini-metrics span{font:11px ui-monospace,monospace;background:#f0f4f1;border:1px solid #dfe8e1;padding:7px 10px;border-radius:6px;color:#42665d} @media(max-width:480px){.study-actions{flex-direction:column}.study-link{justify-content:center}}
-
-    /* Layout refinement (2026-10): consistent card header and footer geometry. */
-    .cards { align-items:stretch; }
-    .card {
-      min-width:0;
-      height:100%;
-      overflow-wrap:break-word;
-    }
-    .card-top {
-      display:flex;
-      flex-wrap:wrap;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:10px 14px;
-    }
-    .card-top .number { line-height:1.55; max-width:100%; }
-    .card-top .pill {
-      display:inline-block;
-      flex:0 0 auto;
-      max-width:100%;
-      line-height:1.4;
-      text-align:center;
-    }
-    .card-bottom {
-      display:flex;
-      flex-direction:column;
-      align-items:stretch;
-      justify-content:flex-start;
-      gap:14px;
-      padding-top:17px;
-      min-width:0;
-    }
-    .card-bottom>.tag {
-      display:block;
-      width:100%;
-      line-height:1.55;
-    }
-    .study-actions {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:10px;
-      width:100%;
-      margin-top:0;
-      min-width:0;
-    }
-    .study-link {
-      display:inline-flex;
-      width:100%;
-      min-width:0;
-      text-align:center;
-      justify-content:center;
-      line-height:1.35;
-      white-space:normal;
-      padding:12px 11px;
-    }
-    .card-bottom>details { align-self:flex-start; max-width:100%; }
-    .mini-metrics { gap:8px; }
-    .mini-metrics span { max-width:100%; }
-    /* Two-column cards have less room for the long editorial labels. */
-    @media (min-width:801px) and (max-width:1040px) {
-      .card-top { flex-direction:column; align-items:flex-start; }
-    }
-    @media (max-width:560px) {
-      .card-top { flex-direction:column; align-items:flex-start; gap:11px; }
-      .card-top .pill { max-width:100%; }
-      .card h3 { margin-top:21px; }
-      .card-bottom { gap:14px; }
-      .study-actions { grid-template-columns:1fr; gap:9px; }
-      .study-link { min-height:45px; }
-    }
-    @media (max-width:380px) {
-      .card { padding:21px; }
-      .card h3 { font-size:25px; }
-      .journey-feature-inner { padding:25px 22px; }
-      .journey-feature-inner h2 { font-size:32px; }
-    }
-    /* Hidden cards must stay hidden when filtered, even with the flex layout. */
-    .cards .card[hidden] { display:none !important; }
-
-    /* 2026-11: publication milestone + ongoing-study status. Original styling retained. */
-    .pill.accepted { background:#dcefe5; color:#145d48; }
-    .pill.ongoing { background:#e4eef5; color:#315e77; }
-    .milestone-banner { margin:26px 0 0; padding:21px 25px; display:flex; justify-content:space-between; align-items:center; gap:24px; background:#eef5f0; border:1px solid #cbdfd3; border-radius:12px; }
-    .milestone-banner strong { display:block; font-size:15px; color:var(--ocean); }
-    .milestone-banner p { font-size:13px; color:var(--muted); margin:6px 0 0; }
-    .milestone-banner a { font-size:12px; font-weight:800; white-space:nowrap; color:var(--accent); text-decoration:none; }
-    @media(max-width:650px){.milestone-banner{display:block}.milestone-banner a{display:inline-block;margin-top:13px}}
-</style>
-<style>
-/* Embedded theme stylesheet — standalone HTML */
-/* Yuki — Shared light/dark theme across all six research pages.
-   The original page styles, layout, content, and chart data stay unchanged. */
-
-html { color-scheme: light; }
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #e5f0f1;
-  --muted: #adbec5;
-  --cream: #0b161c;
-  --paper: #13252d;
-  --line: #304750;
-  --ocean: #183542;
-  --navy: #183542;
-  --navy2: #234451;
-  --mint: #bde9d6;
-  --accent: #7de1c7;
-  --teal: #7de1c7;
-  --gold: #d6af7e;
-  --blue: #9cc3db;
-  --shadow: 0 16px 45px rgba(0, 0, 0, 0.24);
-}
-
-/* The switch is inserted in the existing header, on every page. */
-.theme-toggle {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  flex: 0 0 auto;
-  min-height: 39px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  color: var(--ink);
-  background: var(--paper);
-  font: 700 12px/1.1 system-ui, -apple-system, "Segoe UI", sans-serif;
-  letter-spacing: 0;
-  text-transform: none;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
-  white-space: nowrap;
-}
-.theme-toggle:hover { border-color: var(--accent); background: var(--cream); }
-.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.theme-toggle-icon { display: inline-flex; width: 17px; height: 17px; align-items: center; justify-content: center; }
-.theme-toggle svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.nav .theme-toggle { margin-left: 1px; }
-html[data-page-kind="dashboard"] header .theme-toggle { margin-left: 4px; }
-@media (max-width: 650px) {
-  .theme-toggle { width: 41px; height: 41px; min-height: 41px; padding: 0; }
-  .theme-toggle-label { display: none; }
-  .nav .theme-toggle { margin-left: 0; }
-  html[data-page-kind="editorial"] .top { gap: 8px; }
-  html[data-page-kind="editorial"] .nav { gap: 10px; }
-  html[data-page-kind="dashboard"] header { gap: 8px; }
-}
-@media (prefers-reduced-motion: reduce) { .theme-toggle { transition: none; } }
-
-/* Surface and typography contrast for editorial pages. */
-html[data-theme="dark"] .nav a,
-html[data-theme="dark"] .section p,
-html[data-theme="dark"] .article > p,
-html[data-theme="dark"] .article section > p,
-html[data-theme="dark"] .footer-main p,
-html[data-theme="dark"] .small-footer,
-html[data-theme="dark"] footer,
-html[data-theme="dark"] .number,
-html[data-theme="dark"] .tag,
-html[data-theme="dark"] .card-hint { color: var(--muted); }
-html[data-theme="dark"] .mark-circle,
-html[data-theme="dark"] .seal { background: #1b4250; color: #c6f5e5; }
-html[data-theme="dark"] .hero { background-color: #15333f; }
-html[data-theme="dark"] .hero p { color: #c6dadd; }
-html[data-theme="dark"] .card { background: var(--paper); border-color: var(--line); }
-html[data-theme="dark"] .card p { color: var(--muted); }
-html[data-theme="dark"] .note,
-html[data-theme="dark"] .side-note,
-html[data-theme="dark"] .extra,
-html[data-theme="dark"] .reading,
-html[data-theme="dark"] .milestone-banner,
-html[data-theme="dark"] .journey-feature-inner {
-  background: #1b343b; color: #c1d5d9; border-color: #355b59;
-}
-html[data-theme="dark"] .note strong,
-html[data-theme="dark"] .side-note strong,
-html[data-theme="dark"] .extra strong,
-html[data-theme="dark"] .milestone-banner strong { color: #e5f5ef; }
-html[data-theme="dark"] .method { background: #142931; border-color: var(--line); }
-html[data-theme="dark"] .value { border-color: var(--line); }
-html[data-theme="dark"] .pill,
-html[data-theme="dark"] .pill.accepted,
-html[data-theme="dark"] .pill.ongoing,
-html[data-theme="dark"] .pill.archive,
-html[data-theme="dark"] .pill.planned,
-html[data-theme="dark"] .pill.in-review,
-html[data-theme="dark"] .mini-metrics span { background: #23434b; color: #c5e9df; border-color: #3b5d64; }
-html[data-theme="dark"] .stat,
-html[data-theme="dark"] .metric,
-html[data-theme="dark"] .event,
-html[data-theme="dark"] .lesson,
-html[data-theme="dark"] .tile { background: #1b343b; border-color: #35535a; }
-html[data-theme="dark"] .event .date,
-html[data-theme="dark"] .metric span,
-html[data-theme="dark"] .reading p,
-html[data-theme="dark"] .reading .subtle,
-html[data-theme="dark"] .side-note,
-html[data-theme="dark"] .lesson p,
-html[data-theme="dark"] .event p { color: var(--muted); }
-html[data-theme="dark"] .study-link.data-link,
-html[data-theme="dark"] .study-link.secondary,
-html[data-theme="dark"] .btn.ghost { background: #21483f; color: #bff5df; border-color: #406f63; }
-html[data-theme="dark"] .study-link.data-link:hover,
-html[data-theme="dark"] .study-link.secondary:hover { background: #2b594c; }
-html[data-theme="dark"] .button.outline { color: var(--accent); border-color: #557b77; }
-html[data-theme="dark"] .filter[aria-pressed="true"] { background: #256258; border-color: #63bda7; color: #f2fff9; }
-html[data-theme="dark"] .journey-cta,
-html[data-theme="dark"] .study-link:not(.data-link):not(.secondary) { background: #235446; color: #effff8; }
-html[data-theme="dark"] .journey-cta:hover { background: #2d6957; }
-html[data-theme="dark"] .nojs { background: #42351e; color: #f7e6ba; }
-
-/* Rich data dashboards: tables, tabs, callouts, selection states. */
-html[data-theme="dark"][data-page-kind="dashboard"] .section,
-html[data-theme="dark"][data-page-kind="dashboard"] .stat,
-html[data-theme="dark"][data-page-kind="dashboard"] details.disclosure,
-html[data-theme="dark"][data-page-kind="dashboard"] .disclosure { background: var(--paper); border-color: var(--line); }
-html[data-theme="dark"] .tab,
-html[data-theme="dark"] .year { background: #1d343c; color: #bbced2; border-color: var(--line); }
-html[data-theme="dark"] .tab[aria-pressed="true"],
-html[data-theme="dark"] .year[aria-pressed="true"] { background: #246658; color: #f4fff8; border-color: #56baa4; }
-html[data-theme="dark"] .chart-frame { background: #152a32; border-color: #34505a; }
-html[data-theme="dark"] .legend span,
-html[data-theme="dark"] .reading p,
-html[data-theme="dark"] .reading .subtle,
-html[data-theme="dark"] .axis-label,
-html[data-theme="dark"] .axis-note { color: var(--muted); }
-html[data-theme="dark"] .datum,
-html[data-theme="dark"] .reading,
-html[data-theme="dark"] .metric { background: #1c363e; }
-html[data-theme="dark"] .datum .eyebrow,
-html[data-theme="dark"] .reading .eyebrow { color: #8ddbc8; }
-html[data-theme="dark"] .reading hr { border-color: var(--line); }
-html[data-theme="dark"] .data-table th,
-html[data-theme="dark"] th { background: #25443d; color: #d2f2e5; }
-html[data-theme="dark"] .data-table td,
-html[data-theme="dark"] td { border-color: #304750; }
-html[data-theme="dark"] .data-table td:first-child,
-html[data-theme="dark"] .data-table th:first-child,
-html[data-theme="dark"] td:first-child,
-html[data-theme="dark"] th:first-child { background: #20353b; }
-html[data-theme="dark"] .data-table tr:hover td,
-html[data-theme="dark"] tr:hover td { background: #28454b; }
-html[data-theme="dark"] .warning { background: #3a3025; color: #f1d8b4; border-color: #bd9258; }
-html[data-theme="dark"] .source-grid a { border-color: var(--line); }
-html[data-theme="dark"] .source-grid a:hover,
-html[data-theme="dark"] .source-list a:hover { border-color: var(--accent); }
-html[data-theme="dark"] .btn.ghost { color: #c9f0e4; }
-/* Some tabs use CSS-only checked states rather than aria-pressed. */
-html[data-theme="dark"] .tabs:has(#tab-co2:checked) label[for="tab-co2"],
-html[data-theme="dark"] .tabs:has(#tab-coral:checked) label[for="tab-coral"],
-html[data-theme="dark"] .tabs:has(#tab-model:checked) label[for="tab-model"],
-html[data-theme="dark"] #mode-output:checked ~ .tabs label[for="mode-output"],
-html[data-theme="dark"] #mode-robots:checked ~ .tabs label[for="mode-robots"],
-html[data-theme="dark"] #mode-scatter:checked ~ .tabs label[for="mode-scatter"] { background: #246658; border-color: #56baa4; color: #f4fff8; }
-
-/* Existing scientific SVGs use presentation attributes; recolor axes, not the data. */
-html[data-theme="dark"] .chart-frame svg rect[fill="#f8faf8"] { fill: #152a32; }
-html[data-theme="dark"] .chart-frame svg line[stroke="#dce6e0"],
-html[data-theme="dark"] .chart-frame svg line[stroke="#dce7e0"],
-html[data-theme="dark"] .chart-frame svg line[stroke="#9db5ae"],
-html[data-theme="dark"] .chart-frame svg line[stroke="#9dafb9"] { stroke: #3d5961; }
-html[data-theme="dark"] .chart-frame svg text[fill="#718783"],
-html[data-theme="dark"] .chart-frame svg text[fill="#677f7e"],
-html[data-theme="dark"] .chart-frame svg text[fill="#697f7c"] { fill: #b7cbd0; }
-html[data-theme="dark"] .chart-frame svg text[fill="#007c71"],
-html[data-theme="dark"] .chart-frame svg text[fill="#16796e"] { fill: #7de1c7; }
-html[data-theme="dark"] .chart-frame svg text[fill="#4d7895"] { fill: #a2c4e3; }
-html[data-theme="dark"] .chart-frame svg text[fill="#b17742"] { fill: #e4ba84; }
-html[data-theme="dark"] .chart-frame svg polyline[stroke="#007c71"],
-html[data-theme="dark"] .chart-frame svg polyline[stroke="#16796e"] { stroke: #7de1c7; }
-html[data-theme="dark"] .chart-frame svg polyline[stroke="#64889a"],
-html[data-theme="dark"] .chart-frame svg polyline[stroke="#4d7895"] { stroke: #a2c4e3; }
-html[data-theme="dark"] .chart-frame svg polyline[stroke="#b37d48"],
-html[data-theme="dark"] .chart-frame svg polyline[stroke="#b17742"] { stroke: #e4ba84; }
-html[data-theme="dark"] .chart-frame svg circle[fill="#007c71"],
-html[data-theme="dark"] .chart-frame svg circle[fill="#16796e"] { fill: #7de1c7; }
-html[data-theme="dark"] .chart-frame svg circle[fill="#64889a"],
-html[data-theme="dark"] .chart-frame svg circle[fill="#4d7895"] { fill: #a2c4e3; }
-html[data-theme="dark"] .chart-frame svg circle[fill="#b37d48"],
-html[data-theme="dark"] .chart-frame svg circle[fill="#b17742"] { fill: #e4ba84; }
-html[data-theme="dark"] .chart-frame svg circle[stroke="white"] { stroke: #122830; }
-
+:root { --ink:#18303a; --muted:#5d7178; --cream:#f7f7f2; --paper:#fffefa; --line:#d9dfd9; --ocean:#0c2734; --mint:#bde9d6; --accent:#007c71; --coral:#d78c58; --shadow:0 16px 50px rgba(19,42,50,.07); }
+* {box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6} a{color:inherit} button{font:inherit} .wrap{width:min(1150px,calc(100% - 52px));margin-inline:auto}
+.top{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.mark{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:12px;letter-spacing:.17em;font-weight:800;text-transform:uppercase}.mark-circle{background:var(--ocean);color:#dcfff1;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;letter-spacing:0}.nav{display:flex;gap:32px;align-items:center}.nav a{font-size:13px;font-weight:650;text-decoration:none;color:#526972}.nav a:hover,.foot a:hover{color:var(--accent)}
+.hero{background:var(--ocean);color:#fff;border-radius:18px;min-height:470px;overflow:hidden;position:relative;display:flex;align-items:center;padding:65px clamp(30px,7vw,95px)}.hero:before{content:"";position:absolute;right:-160px;top:-245px;border:1px solid rgba(180,237,214,.22);border-radius:50%;width:700px;height:700px;box-shadow:0 0 0 90px rgba(180,237,214,.035),0 0 0 180px rgba(180,237,214,.03),0 0 0 270px rgba(180,237,214,.025)} .hero:after{content:"✳";position:absolute;top:88px;right:18%;color:var(--mint);font-size:44px;font-weight:200;opacity:.85}.hero-inner{position:relative;z-index:1;max-width:730px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--accent)}.hero .eyebrow{color:#a7e8d5}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(50px,7.2vw,91px);line-height:1.03;letter-spacing:-.055em;font-weight:400;margin:23px 0 20px}.hero h1 em{color:var(--mint);font-style:italic}.hero p{color:#c5d9dc;max-width:560px;font-size:16px}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:8px;padding:12px 20px;font-size:13px;font-weight:750;text-decoration:none;transition:transform .15s,background .15s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:#bde9d6;color:#102b31}.btn-outline{border:1px solid #708990;color:#fff}.hero-side{position:absolute;right:40px;bottom:36px;color:#b4d6d2;letter-spacing:.18em;font-size:10px;z-index:1}
+.intro{display:flex;justify-content:space-between;gap:50px;padding:68px 0 65px;border-bottom:1px solid var(--line)}.intro h2{font-family:Georgia,serif;font-size:clamp(30px,3vw,43px);font-weight:400;line-height:1.23;max-width:670px;margin:14px 0 0}.intro p{max-width:320px;color:var(--muted);margin-top:32px;font-size:14px}.section{padding:69px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-title h2{font-family:Georgia,serif;font-weight:400;font-size:40px;line-height:1.2;margin:8px 0 0}.section-caption{font-size:13px;color:var(--muted);max-width:290px;text-align:right}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:30px;padding:8px 15px;cursor:pointer;font-size:12px;font-weight:700}.filter[aria-pressed="true"]{border-color:var(--ocean);background:var(--ocean);color:white}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}.card{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:31px;min-height:295px;display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0;height:100%;overflow-wrap:break-word}.card-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 14px}.number{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:#839393;line-height:1.55;max-width:100%}.pill{font-size:10px;text-transform:uppercase;letter-spacing:.13em;border-radius:100px;padding:6px 10px;font-weight:800;background:#e8f1ec;color:#366c56;display:inline-block;flex:0 0 auto;max-width:100%;line-height:1.4;text-align:center}.pill.archive{background:#f7eadc;color:#9a6941}.pill.planned{background:#e8edf1;color:#566b76}.pill.published{background:#dcefe5;color:#145d48}.pill.ongoing{background:#e4eef5;color:#315e77}.card h3{font:400 27px/1.25 Georgia,serif;letter-spacing:-.018em;margin:27px 0 10px}.card p{font-size:14px;color:var(--muted);margin:0 0 24px}.card-bottom{border-top:1px solid var(--line);margin-top:auto;padding-top:17px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;min-width:0}.tag{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#78908d;display:block;width:100%;line-height:1.55}.details{font-size:12px;font-weight:750;color:var(--accent);cursor:pointer}.extra{margin-top:15px;font-size:13px;color:var(--muted);background:#f3f6f2;border-radius:8px;padding:15px}.extra strong{color:var(--ink)}.empty{display:none;color:var(--muted);padding:30px}.note{border:1px dashed #bacbc5;background:#eff5f0;border-radius:12px;padding:22px 26px;color:#42615b;font-size:13px;margin-top:19px}.card-bottom>details{align-self:flex-start;max-width:100%}.cards .card[hidden]{display:none!important}
+.method{background:#eaf0ea;border-block:1px solid #dbe6dd}.method-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:75px;align-items:center}.method h2{font:400 42px/1.15 Georgia,serif;margin:15px 0}.method p{font-size:14px;color:var(--muted)}.values{display:grid;gap:21px}.value{display:flex;gap:18px;align-items:start;border-bottom:1px solid #d1dfd6;padding-bottom:19px}.value:last-child{border:none}.value-num{font:13px ui-monospace,monospace;color:var(--accent);padding-top:4px}.value strong{display:block;font-size:14px}.value p{margin:5px 0 0;font-size:13px}
+.footer-main{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:65px 0}.footer-main h2{font:400 40px/1.1 Georgia,serif;margin:10px 0}.footer-main p{max-width:400px;color:var(--muted);font-size:14px}.footer-panel{border-left:1px solid var(--line);padding-left:60px}.footer-panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.17em}.footer-panel p{font-size:13px}.small-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:22px 0 34px;font-size:11px;color:#758888}.small-footer a{text-decoration:none}.nojs{padding:15px;background:#fff6e0}
+:focus-visible{outline:3px solid #1db9a1;outline-offset:3px}
+.journey-feature{padding:0 0 60px}.journey-feature-inner{border-radius:16px;background:#e6f0e9;border:1px solid #cddfd6;padding:38px 45px;display:flex;align-items:center;justify-content:space-between;gap:35px}.journey-feature-inner h2{font:400 37px/1.13 Georgia,serif;margin:9px 0 13px}.journey-feature-inner p{font-size:14px;color:var(--muted);max-width:620px;margin:0}.journey-cta{display:inline-block;flex-shrink:0;background:var(--ocean);color:white;border-radius:9px;text-decoration:none;font-size:13px;font-weight:750;padding:14px 18px}.journey-cta:hover{background:#205061}
+.study-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:0;min-width:0}.study-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:800;border-radius:8px;padding:12px 11px;background:var(--ocean);color:white;width:100%;min-width:0;text-align:center;justify-content:center;line-height:1.35;white-space:normal}.study-link:hover{background:#27505a}.study-link.data-link{background:#dff1e8;color:#175c52;border:1px solid #c0ded0}.study-link.data-link:hover{background:#cde7dc}.study-link.secondary{background:#e9f2ed;color:#286e61;border:1px solid #d0e2d7}.card-hint{font-size:12px;color:#78908d;margin:13px 0 0}.mini-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.mini-metrics span{font:11px ui-monospace,monospace;background:#f0f4f1;border:1px solid #dfe8e1;padding:7px 10px;border-radius:6px;color:#42665d;max-width:100%}
+.milestone-banner{margin:26px 0 0;padding:21px 25px;display:flex;justify-content:space-between;align-items:center;gap:24px;background:#eef5f0;border:1px solid #cbdfd3;border-radius:12px}.milestone-banner strong{display:block;font-size:15px;color:var(--ocean)}.milestone-banner p{font-size:13px;color:var(--muted);margin:6px 0 0}.milestone-banner a{font-size:12px;font-weight:800;white-space:nowrap;color:var(--accent);text-decoration:none}
+@media(max-width:800px){.nav{gap:18px}.hero{min-height:440px;padding:48px 32px}.intro,.method-grid,.footer-main{display:block}.intro p{margin-top:22px;max-width:100%}.cards{grid-template-columns:1fr}.method-grid .values{margin-top:35px}.footer-panel{border-left:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:28px}.section-caption,.hero-side{display:none}.journey-feature-inner{display:block;padding:30px}.journey-cta{margin-top:22px}}
+@media(min-width:801px) and (max-width:1040px){.card-top{flex-direction:column;align-items:flex-start}}
+@media(max-width:650px){.milestone-banner{display:block}.milestone-banner a{display:inline-block;margin-top:13px}}
+@media(max-width:560px){.card-top{flex-direction:column;align-items:flex-start;gap:11px}.card h3{margin-top:21px}.study-actions{grid-template-columns:1fr;gap:9px}.study-link{min-height:45px}}
+@media(max-width:480px){.wrap{width:min(100% - 30px,1150px)}.nav a:nth-child(3),.nav a:nth-child(4){display:none}.mark{font-size:10px;letter-spacing:.07em}.nav{gap:13px}.hero h1{font-size:51px}.hero{border-radius:12px}.hero-actions{flex-direction:column;align-items:start}.card{padding:25px}.section,.intro{padding:52px 0}.section-title h2{font-size:35px}}
+@media(max-width:380px){.card{padding:21px}.card h3{font-size:25px}.journey-feature-inner{padding:25px 22px}.journey-feature-inner h2{font-size:32px}}
+/* Theme controller uses the same shared preference key as the other archive pages. */
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark;--ink:#e5f0f1;--muted:#adbec5;--cream:#0b161c;--paper:#13252d;--line:#304750;--ocean:#183542;--mint:#bde9d6;--accent:#7de1c7;--shadow:0 16px 45px rgba(0,0,0,.24)}
+.theme-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;min-height:39px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);background:var(--paper);font:700 12px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease;white-space:nowrap}.theme-toggle:hover{border-color:var(--accent);background:var(--cream)}.theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.theme-toggle-icon{display:inline-flex;width:17px;height:17px;align-items:center;justify-content:center}.theme-toggle svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav .theme-toggle{margin-left:1px}
+@media(max-width:650px){.theme-toggle{width:41px;height:41px;min-height:41px;padding:0}.theme-toggle-label{display:none}.nav .theme-toggle{margin-left:0}.top{gap:8px}.nav{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.theme-toggle,.btn{transition:none}}
+html[data-theme="dark"] .nav a,html[data-theme="dark"] .section p,html[data-theme="dark"] .footer-main p,html[data-theme="dark"] .small-footer,html[data-theme="dark"] footer,html[data-theme="dark"] .number,html[data-theme="dark"] .tag,html[data-theme="dark"] .card-hint{color:var(--muted)}
+html[data-theme="dark"] .mark-circle{background:#1b4250;color:#c6f5e5}html[data-theme="dark"] .hero{background-color:#15333f}html[data-theme="dark"] .hero p{color:#c6dadd}html[data-theme="dark"] .card{background:var(--paper);border-color:var(--line)}html[data-theme="dark"] .card p{color:var(--muted)}
+html[data-theme="dark"] .note,html[data-theme="dark"] .extra,html[data-theme="dark"] .milestone-banner,html[data-theme="dark"] .journey-feature-inner{background:#1b343b;color:#c1d5d9;border-color:#355b59}html[data-theme="dark"] .note strong,html[data-theme="dark"] .extra strong,html[data-theme="dark"] .milestone-banner strong{color:#e5f5ef}html[data-theme="dark"] .method{background:#142931;border-color:var(--line)}html[data-theme="dark"] .value{border-color:var(--line)}html[data-theme="dark"] .pill,html[data-theme="dark"] .pill.published,html[data-theme="dark"] .pill.ongoing,html[data-theme="dark"] .pill.archive,html[data-theme="dark"] .pill.planned,html[data-theme="dark"] .mini-metrics span{background:#23434b;color:#c5e9df;border-color:#3b5d64}html[data-theme="dark"] .study-link.data-link,html[data-theme="dark"] .study-link.secondary{background:#21483f;color:#bff5df;border-color:#406f63}html[data-theme="dark"] .study-link.data-link:hover,html[data-theme="dark"] .study-link.secondary:hover{background:#2b594c}html[data-theme="dark"] .filter[aria-pressed="true"]{background:#256258;border-color:#63bda7;color:#f2fff9}html[data-theme="dark"] .journey-cta,html[data-theme="dark"] .study-link:not(.data-link):not(.secondary){background:#235446;color:#effff8}html[data-theme="dark"] .journey-cta:hover,html[data-theme="dark"] .study-link:not(.data-link):not(.secondary):hover{background:#2d6957}html[data-theme="dark"] .nojs{background:#42351e;color:#f7e6ba}
 </style>
 <script>
-/* Embedded theme controller — standalone HTML */
-/* Yuki Research Archive: accessible light/dark switch.
-   Chooses a saved preference, otherwise follows the device theme. */
 (() => {
   'use strict';
   const KEY = 'yuki-research-archive-theme';
   const root = document.documentElement;
   const system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   let saved = null;
-  try { saved = window.localStorage.getItem(KEY); } catch (_) { /* storage optional */ }
+  try { saved = window.localStorage.getItem(KEY); } catch (_) {}
   const hasSaved = saved === 'dark' || saved === 'light';
   let current = hasSaved ? saved : (system && system.matches ? 'dark' : 'light');
   let button = null;
-
   const moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.2A9 9 0 0 1 10.8 3.4 9 9 0 1 0 20.6 13.2Z"/></svg>';
   const sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-
-  function renderButton() {
-    if (!button) return;
-    const next = current === 'dark' ? 'light' : 'dark';
-    button.setAttribute('aria-label', `Switch to ${next} mode`);
-    button.setAttribute('title', `Switch to ${next} mode`);
-    button.setAttribute('aria-pressed', String(current === 'dark'));
-    button.innerHTML = `<span class="theme-toggle-icon">${next === 'dark' ? moon : sun}</span><span class="theme-toggle-label">${next === 'dark' ? 'Dark mode' : 'Light mode'}</span>`;
-  }
-
-  function apply(value) {
-    current = value;
-    root.setAttribute('data-theme', value);
-    root.style.colorScheme = value;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', value === 'dark' ? '#0b161c' : '#f7f7f2');
-    renderButton();
-  }
-
-  // Execute while parsing <head> so the white page does not flash before dark mode.
+  function renderButton(){if(!button)return;const next=current==='dark'?'light':'dark';button.setAttribute('aria-label',`Switch to ${next} mode`);button.setAttribute('title',`Switch to ${next} mode`);button.setAttribute('aria-pressed',String(current==='dark'));button.innerHTML=`<span class="theme-toggle-icon">${next==='dark'?moon:sun}</span><span class="theme-toggle-label">${next==='dark'?'Dark mode':'Light mode'}</span>`;}
+  function apply(value){current=value;root.setAttribute('data-theme',value);root.style.colorScheme=value;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',value==='dark'?'#0b161c':'#f7f7f2');renderButton();}
   apply(current);
-
-  function mount() {
-    if (document.querySelector('.theme-toggle')) return;
-    const header = document.querySelector('header');
-    if (!header) return;
-    const nav = header.querySelector('.nav');
-    button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'theme-toggle';
-    button.addEventListener('click', () => {
-      const next = current === 'dark' ? 'light' : 'dark';
-      try { window.localStorage.setItem(KEY, next); } catch (_) { /* still works for this page */ }
-      apply(next);
-    });
-    if (nav) nav.appendChild(button);
-    else header.appendChild(button);
-    renderButton();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
-  else mount();
-
-  if (system) {
-    const followSystem = (event) => {
-      let remembered = null;
-      try { remembered = window.localStorage.getItem(KEY); } catch (_) {}
-      if (remembered !== 'dark' && remembered !== 'light') apply(event.matches ? 'dark' : 'light');
-    };
-    if (typeof system.addEventListener === 'function') system.addEventListener('change', followSystem);
-    else if (typeof system.addListener === 'function') system.addListener(followSystem);
-  }
+  function mount(){if(document.querySelector('.theme-toggle'))return;const header=document.querySelector('header');if(!header)return;const nav=header.querySelector('.nav');button=document.createElement('button');button.type='button';button.className='theme-toggle';button.addEventListener('click',()=>{const next=current==='dark'?'light':'dark';try{window.localStorage.setItem(KEY,next)}catch(_){}apply(next)});(nav||header).appendChild(button);renderButton();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+  if(system){const followSystem=event=>{let remembered=null;try{remembered=window.localStorage.getItem(KEY)}catch(_){}if(remembered!=='dark'&&remembered!=='light')apply(event.matches?'dark':'light')};if(typeof system.addEventListener==='function')system.addEventListener('change',followSystem);else if(typeof system.addListener==='function')system.addListener(followSystem);}
 })();
-
 </script>
 </head>
 <body>
@@ -384,17 +61,16 @@ html[data-theme="dark"] .chart-frame svg circle[stroke="white"] { stroke: #12283
 <section aria-labelledby="hero-title" class="hero"><div class="hero-inner"><div class="eyebrow">Independent inquiry · ongoing archive</div><h1 id="hero-title">Questions<br/>worth <em>keeping.</em></h1><p>A living record of investigations, discoveries, unfinished ideas, and lessons learned. Built to preserve the research process—not just the final result.</p><div class="hero-actions"><a class="btn btn-primary" href="#research">Explore the archive <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#principles">How I work <span aria-hidden="true">→</span></a></div></div><span class="hero-side">YUKI / OPEN KNOWLEDGE / EST. 2026</span></section>
 <section aria-label="Introduction" class="intro"><div><span class="eyebrow">The purpose</span><h2>Research is not just about reaching an answer. It's about documenting how we got there.</h2></div><p>This is a personal archive for careful questions, transparent methods, and work worth revisiting—even when a project doesn't go as planned.</p></section>
 <section class="milestone-banner" aria-label="Research publication milestone">
-  <div><span class="eyebrow">Research milestone / 2026</span><strong>R-001 accepted for publication by NHSJS</strong>
-  <p>Automation and Productivity in Japan has received an acceptance decision. This is an acceptance milestone—not a claim that the final journal article is already online.</p></div>
-  <a href="automation-overview.html">View research record ↗</a>
+  <div><span class="eyebrow">Research milestone / 2026</span><strong>R-001 published in NHSJS</strong><p>The Automation study was published online on November 28, 2026. Read the official journal article and explore the research process.</p></div>
+  <a href="https://nhsjs.com/2026/to-what-extent-can-the-current-progress-of-automation-make-up-for-the-labor-shortage-in-japans-manufacturing-industry/" target="_blank" rel="noopener noreferrer">Read the published article ↗</a>
 </section>
 <section aria-labelledby="research-heading" class="section" id="research"><div class="section-title"><div><span class="eyebrow">01 / Index</span><h2 id="research-heading">Research archive</h2></div><p class="section-caption">Open an individual study to read its purpose, approach, findings, and publication status. Full manuscripts are linked only when permitted.</p></div><div aria-label="Filter research by status" class="filters" role="group"><button aria-pressed="true" class="filter" data-filter="all">All research</button><button aria-pressed="false" class="filter" data-filter="completed">Completed research</button><button aria-pressed="false" class="filter" data-filter="archived">Archived manuscripts</button><button aria-pressed="false" class="filter" data-filter="ongoing">Ongoing research</button><button aria-pressed="false" class="filter" data-filter="planned">Future work</button></div><div class="cards" id="project-cards">
-<article class="card" data-status="completed"><div class="card-top"><span class="number">R-001 / INDEPENDENT RESEARCH</span><span class="pill accepted">Accepted · NHSJS</span></div>
+<article class="card" data-status="completed"><div class="card-top"><span class="number">R-001 / INDEPENDENT RESEARCH</span><span class="pill published">Published · NHSJS</span></div>
 <h3>Automation and Productivity in Japan</h3>
 <p>Can industrial robotics help Japan sustain manufacturing output as labor input declines? A 1995–2023 exploratory study using labor-hour, productivity, robot-density, and real value-added data.</p>
 <div class="mini-metrics"><span>7 observations</span><span>r = 0.61</span><span>p = 0.148</span></div>
-<p class="card-hint"><strong>Publication update:</strong> Accepted for publication by the National High School Journal of Science (NHSJS). The official article link and citation will be added when available.</p>
-<div class="card-bottom"><span class="tag">robotics · economics · Japan</span><div class="study-actions"><a aria-label="Read the research overview of Automation and Productivity in Japan" class="study-link" href="automation-overview.html">Explore study →</a><a class="study-link data-link" href="automation-data.html" aria-label="Explore interactive automation data">View data ↗</a><a class="study-link secondary" href="research-journey.html">Lessons learned ↗</a></div></div>
+<p class="card-hint"><strong>Publication update:</strong> Published online by the National High School Journal of Science (NHSJS) on November 28, 2026.</p>
+<div class="card-bottom"><span class="tag">robotics · economics · Japan</span><div class="study-actions"><a aria-label="Read the research overview of Automation and Productivity in Japan" class="study-link" href="automation-overview.html">Explore study →</a><a class="study-link data-link" href="automation-data.html" aria-label="Explore interactive automation data">View data ↗</a><a class="study-link secondary" href="research-journey.html">Lessons learned ↗</a><a class="study-link" href="https://nhsjs.com/2026/to-what-extent-can-the-current-progress-of-automation-make-up-for-the-labor-shortage-in-japans-manufacturing-industry/" target="_blank" rel="noopener noreferrer">Published article ↗</a></div></div>
 </article>
 <article class="card" data-status="archived"><div class="card-top"><span class="number">R-002 / SUBMITTED MANUSCRIPT</span><span class="pill archive">Not accepted · Archived</span></div>
 <h3>Ocean Acidification and Marine Ecosystems</h3>
@@ -402,33 +78,33 @@ html[data-theme="dark"] .chart-frame svg circle[stroke="white"] { stroke: #12283
 <div class="mini-metrics"><span>environmental science</span><span>research reflection</span></div>
 <div class="card-bottom"><span class="tag">marine science · environmental research</span><div class="study-actions"><a aria-label="Read the overview of Ocean Acidification research" class="study-link" href="ocean-acidification-overview.html">Explore study →</a><a class="study-link data-link" href="ocean-data.html" aria-label="Explore archived ocean acidification data">View data ↗</a><a class="study-link secondary" href="research-journey.html">Lessons learned ↗</a></div></div>
 </article>
-<article class="card" data-status="ongoing"><div class="card-top"><span class="number">R-003 / ACTIVE RESEARCH</span><span class="pill ongoing">Ongoing investigation</span></div><h3>PEM Fuel Cell Operating-Condition Optimization</h3><p>Ongoing model-based investigation of PEM fuel cell operation, with a focus on net electrical output per kilogram of hydrogen. Temperature sensitivity and membrane-hydration assumptions are currently under study.</p><div class="card-bottom"><span class="tag">hydrogen · PEM fuel cells · simulation</span><details><summary class="details">Current experiments</summary><div class="extra"><strong>VE001:</strong> Temperature Sensitivity and Model Refinement (OPEM Static Amphlett; ongoing).<br><strong>VE002:</strong> Hydrogen Flow Rate Optimization and flow visualization (planned; requires a suitable flow-field model).<br><strong>Status:</strong> Exploratory computational research; no final optimal conditions or validated system-level energy results are claimed.</div></details></div></article>
+<article class="card" data-status="ongoing"><div class="card-top"><span class="number">R-003 / ACTIVE RESEARCH</span><span class="pill ongoing">Ongoing investigation</span></div><h3>PEM Fuel Cell Operating-Condition Optimization</h3><p>Ongoing model-based investigation of PEM fuel cell operation, with a focus on net electrical output per kilogram of hydrogen. The study has progressed from initial OPEM screening to a MATLAB-based one-dimensional multiphysics model, investigating water transport, oxygen availability, and operating-condition sensitivity.</p><div class="mini-metrics"><span>MATLAB · 1D model</span><span>Numerical verification</span></div><div class="card-bottom"><span class="tag">hydrogen · PEM fuel cells · simulation</span><details><summary class="details">Current experiments</summary><div class="extra"><strong>VE001 — Temperature optimization:</strong> Initial OPEM screening and model refinement.<br><strong>VE001-MPT — Multiphase Water Transport Modeling:</strong> MATLAB-based investigation using PEMFC-1DMMM, including temperature and pressure sweeps, membrane hydration, oxygen transport, and local numerical convergence tests.<br><strong>VE002:</strong> Hydrogen flow-rate optimization and flow visualization (planned; requires a suitable flow-field model).<br><strong>Next steps:</strong> Relative-humidity sensitivity, further model verification, and possible CAD-based geometry studies.<br><strong>Status:</strong> Preliminary computational research. The current implementation has disabled evaporation/condensation source terms. No experimentally validated optimum or net system-efficiency improvement is claimed.</div></details></div></article>
 <article class="card" data-status="planned"><div class="card-top"><span class="number">R-004 / RESERVED</span><span class="pill planned">Future work</span></div><h3>Research notebook</h3><p>A future place for smaller investigations, reproducibility notes, experimental failures, and questions that may grow into full studies.</p><div class="card-bottom"><span class="tag">notes · ideas · methods</span><details><summary class="details">Archive philosophy</summary><div class="extra">Smaller exploratory entries should be clearly labeled so readers can distinguish ideas and observations from validated results.</div></details></div></article>
-</div><div class="empty" id="no-results" role="status">No records match this category.</div><p class="note"><strong>Archive note:</strong> R-001 has been accepted for publication by NHSJS but is not yet labeled as published. R-002 remains an archived, non-accepted manuscript, and R-003 is ongoing computational research. The full R-001 manuscript is not hosted here; an official article link will be provided when available.</p></section>
+</div><div class="empty" id="no-results" role="status">No records match this category.</div><p class="note"><strong>Archive note:</strong> R-001 was published online by NHSJS on November 28, 2026. R-002 remains an archived, non-accepted manuscript, and R-003 is ongoing computational research. The journal version of R-001 is available through the official publication link; this archive does not host the full manuscript.</p></section>
 </main>
-<section aria-labelledby="journey-feature-title" class="journey-feature"><div class="wrap"><div class="journey-feature-inner"><div><span class="eyebrow">Field notes · 2026</span><h2 id="journey-feature-title">From rejection to acceptance.</h2><p>What I learned through an archived Ocean Acidification submission, revisions to my Automation Technology study, and its subsequent acceptance by NHSJS—while preserving the limitations of the underlying evidence.</p></div><a class="journey-cta" href="research-journey.html">Read the research journey →</a></div></div></section>
+<section aria-labelledby="journey-feature-title" class="journey-feature"><div class="wrap"><div class="journey-feature-inner"><div><span class="eyebrow">Field notes · 2026</span><h2 id="journey-feature-title">From rejection to publication.</h2><p>What I learned through an archived Ocean Acidification submission, revisions to my Automation Technology study, and its subsequent publication in NHSJS—while preserving the limitations of the underlying evidence.</p></div><a class="journey-cta" href="research-journey.html">Read the research journey →</a></div></div></section>
 <section class="method section" id="principles"><div class="wrap method-grid"><div><span class="eyebrow">02 / Research philosophy</span><h2>Keep the evidence.<br/>Keep the uncertainty.</h2><p>A useful research archive shows both what was discovered and what remains unknown. Future versions will include citations, datasets, methods, revision history, and stable paper links whenever possible.</p></div><div class="values"><div class="value"><span class="value-num">01</span><div><strong>Question-driven</strong><p>Start with a specific, meaningful question—not a predetermined conclusion.</p></div></div><div class="value"><span class="value-num">02</span><div><strong>Transparent methodology</strong><p>Document assumptions, sources, limitations, and work others could reproduce.</p></div></div><div class="value"><span class="value-num">03</span><div><strong>Preserve the process</strong><p>Keep a clear distinction between completed research, work in progress, and archived attempts.</p></div></div></div></div></section>
 <footer class="wrap" id="about"><div class="footer-main"><div><span class="eyebrow">03 / About</span><h2>Curiosity, archived.</h2><p>I'm Yuki. I use this space to document independent research and keep a public record of how my questions and understanding develop over time.</p></div><div class="footer-panel"><h3>About this archive</h3><p>Research records will link to full manuscripts and long-term repositories such as Zenodo once the files have been reviewed and intentionally released.</p><p>No contact details or personal school information are published in this starter version.</p></div></div><div class="small-footer"><span>© <span id="year">2026</span> Yuki · Independent Research Archive</span><a href="#home">Back to top ↑</a></div></footer>
 <noscript><div class="nojs wrap">JavaScript is disabled. All research cards remain visible; filtering requires JavaScript.</div></noscript>
 <script>
-    (() => {
-      const buttons = document.querySelectorAll('[data-filter]');
-      const cards = document.querySelectorAll('[data-status]');
-      const empty = document.querySelector('#no-results');
-      buttons.forEach(button => button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-        let visible = 0;
-        cards.forEach(card => {
-          const show = filter === 'all' || card.dataset.status === filter;
-          card.hidden = !show;
-          card.style.display = show ? 'flex' : 'none';
-          if (show) visible += 1;
-        });
-        empty.style.display = visible ? 'none' : 'block';
-      }));
-      document.getElementById('year').textContent = new Date().getFullYear();
-    })();
-  </script>
+(() => {
+  const buttons = document.querySelectorAll('[data-filter]');
+  const cards = document.querySelectorAll('[data-status]');
+  const empty = document.querySelector('#no-results');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    let visible = 0;
+    cards.forEach(card => {
+      const show = filter === 'all' || card.dataset.status === filter;
+      card.hidden = !show;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visible += 1;
+    });
+    empty.style.display = visible ? 'none' : 'block';
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
